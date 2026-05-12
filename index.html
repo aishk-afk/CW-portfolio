@@ -1,341 +1,1214 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CW Portfolio – Global Citizen</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  :root{
-    --cream:#FAF8F3;--sage:#4A6741;--sage-light:#D4E2D2;--terracotta:#C2614A;
-    --terracotta-light:#F2D9D3;--ink:#1C1C1A;--muted:#6B6860;--gold:#B89A5A;
-    --white:#FFFFFF;--border:#E0DDD5;
-  }
-  html{scroll-behavior:smooth}
-  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
-  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,248,243,0.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:60px}
-  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;letter-spacing:.04em;color:var(--sage)}
-  .nav-links{display:flex;gap:1.8rem;list-style:none}
-  .nav-links a{font-size:.8rem;font-weight:500;color:var(--muted);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
-  .nav-links a:hover{color:var(--terracotta)}
-  #page1{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:60px}
-  .hero-left{background:var(--sage);display:flex;flex-direction:column;justify-content:flex-end;padding:4rem 3.5rem;position:relative;overflow:hidden}
-  .hero-left::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.07)}
-  .hero-left::after{content:'';position:absolute;bottom:80px;left:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.05)}
-  .hero-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:1rem}
-  .hero-title{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:300;line-height:1.05;color:#fff;margin-bottom:1.5rem}
-  .hero-title em{font-style:italic;color:var(--gold)}
-  .hero-subtitle{font-size:.85rem;color:rgba(255,255,255,.7);max-width:280px;line-height:1.8}
-  .hero-right{background:var(--cream);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4rem 3.5rem}
-  .title-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:2.5rem;width:100%;max-width:360px;position:relative}
-  .title-card::before{content:'PORTFOLIO';position:absolute;top:-10px;left:1.5rem;font-size:.65rem;font-weight:500;letter-spacing:.14em;background:var(--terracotta);color:#fff;padding:2px 10px;border-radius:2px}
-  .tc-name{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;margin-bottom:.3rem;line-height:1.2}
-  .tc-section{font-size:.8rem;color:var(--muted);letter-spacing:.08em;margin-bottom:1.5rem;text-transform:uppercase}
-  .tc-divider{width:40px;height:2px;background:var(--gold);margin-bottom:1.5rem}
-  .tc-course{font-size:.82rem;color:var(--muted);line-height:1.9}
-  .tc-course span{display:block;font-weight:500;color:var(--ink);font-size:.9rem}
-  .section{padding:5rem 2.5rem;max-width:1000px;margin:0 auto}
-  .section-header{display:flex;align-items:baseline;gap:1.2rem;margin-bottom:3rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
-  .section-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:var(--sage-light);line-height:1}
-  .section-label{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .section-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;margin-top:.2rem}
-  #page2{background:var(--white)}
-  .toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
-  .toc-item{background:var(--white);padding:1.5rem 1.8rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--ink);transition:background .2s}
-  .toc-item:hover{background:var(--cream)}
-  .toc-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;color:var(--sage-light);min-width:2rem}
-  .toc-info-title{font-weight:500;font-size:.9rem;margin-bottom:.15rem}
-  .toc-info-sub{font-size:.78rem;color:var(--muted)}
-  .toc-arrow{margin-left:auto;color:var(--sage);font-size:1rem;opacity:0;transition:opacity .2s}
-  .toc-item:hover .toc-arrow{opacity:1}
-  .toc-doc-link{margin-top:2rem;display:inline-flex;align-items:center;gap:.7rem;background:var(--sage);color:#fff;text-decoration:none;padding:.8rem 1.5rem;font-size:.82rem;font-weight:500;letter-spacing:.05em;border-radius:2px;transition:background .2s}
-  .toc-doc-link:hover{background:#3a5332}
-  .toc-doc-caption{font-size:.76rem;color:var(--muted);margin-top:.7rem}
-  #page3{background:var(--cream)}
-  .intro-layout{display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
-  .profile-photo-box{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,var(--sage-light),var(--terracotta-light));border-radius:2px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:1rem}
-  .photo-placeholder{text-align:center}
-  .photo-icon{font-size:3rem;display:block;margin-bottom:.5rem;opacity:.5}
-  .photo-note{font-size:.72rem;color:var(--muted)}
-  .profile-tags{display:flex;flex-wrap:wrap;gap:.4rem}
-  .tag{font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border);color:var(--muted);border-radius:2px}
-  .intro-lead{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:300;line-height:1.5;color:var(--ink);margin-bottom:2rem}
-  .intro-lead em{font-style:italic;color:var(--terracotta)}
-  .intro-text{font-size:.88rem;color:#4A4840;line-height:1.9;margin-bottom:1rem}
-  .gc-pillars{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:2rem}
-  .pillar{background:var(--white);border:1px solid var(--border);padding:1rem 1.2rem;border-left:3px solid var(--sage)}
-  .pillar-title{font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:.3rem}
-  .pillar-text{font-size:.8rem;color:var(--muted)}
-  .activities-bg{background:var(--white)}
-  .activities-bg2{background:var(--cream)}
-  .activity-card{background:var(--white);border:1px solid var(--border);border-radius:2px;padding:2rem;margin-bottom:1.5rem}
-  .activity-card.alt{background:var(--cream)}
-  .activity-meta{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
-  .act-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--sage-light);line-height:1}
-  .act-badge{font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;background:var(--sage);color:#fff;border-radius:2px}
-  .act-date{font-size:.76rem;color:var(--muted)}
-  .act-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;margin-bottom:.8rem}
-  .act-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
-  .act-block{padding:1rem;background:var(--cream);border-radius:2px}
-  .act-block.white{background:var(--white);border:1px solid var(--border)}
-  .act-block-label{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--terracotta);margin-bottom:.4rem}
-  .act-block-text{font-size:.82rem;color:var(--muted);line-height:1.8}
-  .evidence-box{margin-top:1rem;border:2px dashed var(--border);border-radius:2px;padding:1.5rem;text-align:center;background:var(--cream)}
-  .evidence-icon{font-size:1.8rem;display:block;margin-bottom:.4rem;color:var(--muted)}
-  .evidence-label{font-size:.75rem;color:var(--muted);font-weight:500}
-  .evidence-hint{font-size:.7rem;color:var(--border);margin-top:.2rem}
-  .category-banner{background:var(--ink);padding:2rem 2.5rem;text-align:center}
-  .cat-eyebrow{font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.4rem}
-  .cat-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:#fff}
-  .cat-title em{font-style:italic;color:var(--gold)}
-  #conclusion{background:var(--sage)}
-  .conclusion-layout{max-width:760px;margin:0 auto}
-  .conclusion-eyebrow{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.8rem}
-  .conclusion-heading{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;line-height:1.1;color:#fff;margin-bottom:2rem}
-  .conclusion-heading em{font-style:italic;color:var(--gold)}
-  .conclusion-divider{width:50px;height:1px;background:rgba(255,255,255,.3);margin-bottom:2rem}
-  .conclusion-text{font-size:.9rem;color:rgba(255,255,255,.8);line-height:2;margin-bottom:1.2rem}
-  .conclusion-text.placeholder{color:rgba(255,255,255,.45);font-style:italic}
-  .reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2.5rem}
-  .reflection-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:1.5rem;border-radius:2px}
-  .ref-title{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem}
-  .ref-text{font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.8}
-  footer{background:var(--ink);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between}
-  .footer-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:rgba(255,255,255,.6)}
-  .footer-note{font-size:.72rem;color:rgba(255,255,255,.3)}
-  .page-break-hint{text-align:center;padding:.5rem;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--border);background:var(--cream)}
-  @media(max-width:700px){
-    #page1{grid-template-columns:1fr}.hero-left{min-height:40vh}
-    .toc-grid,.intro-layout,.act-grid,.reflection-grid,.gc-pillars{grid-template-columns:1fr}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Mosaic – CW Portfolio</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --cream: #FAF8F3;
+      --sage: #4A6741;
+      --sage-light: #D4E2D2;
+      --terracotta: #C2614A;
+      --terracotta-light: #F2D9D3;
+      --ink: #1C1C1A;
+      --muted: #6B6860;
+      --gold: #B89A5A;
+      --white: #FFFFFF;
+      --border: #E0DDD5;
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(250, 248, 243, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 60px
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--sage)
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none
+    }
+
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s
+    }
+
+    .nav-links a:hover {
+      color: var(--terracotta)
+    }
+
+    /* MAGAZINE COVER - PAGE 1 */
+    #page1 {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: 60px;
+      background: #1a1a18;
+      overflow: hidden
+    }
+
+    .cover-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, #2d3d2a 0%, #1a1a18 60%);
+      z-index: 0
+    }
+
+    .cover-globe-ring {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 154, 90, .15);
+      z-index: 1
+    }
+
+    .cover-globe-ring::before {
+      content: '';
+      position: absolute;
+      inset: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 154, 90, .1)
+    }
+
+    .cover-globe-ring::after {
+      content: '';
+      position: absolute;
+      inset: 100px;
+      border-radius: 50%;
+      border: 1px solid rgba(184, 154, 90, .07)
+    }
+
+    .cover-texture {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255, 255, 255, .015) 39px, rgba(255, 255, 255, .015) 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255, 255, 255, .015) 39px, rgba(255, 255, 255, .015) 40px);
+      z-index: 1
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: calc(100vh - 60px);
+      padding: 0
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 2.5rem 3rem 0
+    }
+
+    .cover-issue-badge {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(12deg);
+      flex-shrink: 0
+    }
+
+    .badge-line1 {
+      font-size: .5rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #1a1a18;
+      line-height: 1.2
+    }
+
+    .badge-line2 {
+      font-size: .62rem;
+      font-weight: 700;
+      color: #1a1a18;
+      line-height: 1
+    }
+
+    .cover-mag-label {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .35);
+      padding-top: .4rem
+    }
+
+    .cover-mid {
+      padding: 2rem 3rem
+    }
+
+    .cover-title-block {}
+
+    .cover-pretitle {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem
+    }
+
+    .cover-pretitle::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(184, 154, 90, .3)
+    }
+
+    .cover-main-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4rem, 9vw, 7rem);
+      font-weight: 600;
+      line-height: .92;
+      color: #fff;
+      letter-spacing: -.02em;
+      margin-bottom: 1rem
+    }
+
+    .cover-main-title .break-word {
+      display: block
+    }
+
+    .cover-main-title .italic-word {
+      font-style: italic;
+      color: var(--gold)
+    }
+
+    .cover-subtitle-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem
+    }
+
+    .cover-subtitle {
+      font-size: 1.05rem;
+      font-weight: 300;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .75)
+    }
+
+    .cover-subtitle-rule {
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, .12);
+      max-width: 200px
+    }
+
+    .cover-bottom {
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 2rem
+    }
+
+    .cover-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center
+    }
+
+    .cover-tag-label {
+      font-size: .6rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .35);
+      margin-right: .3rem
+    }
+
+    .cover-tag {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .55);
+      padding: 3px 10px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 1px
+    }
+
+    .cover-info-card {
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1);
+      padding: 1.2rem 1.5rem;
+      min-width: 220px;
+      border-radius: 2px
+    }
+
+    .cover-info-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: .2rem
+    }
+
+    .cover-info-meta {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .06em
+    }
+
+    .cover-info-meta span {
+      color: rgba(255, 255, 255, .65)
+    }
+
+    .cover-barcode {
+      display: flex;
+      align-items: flex-end;
+      gap: .4rem;
+      margin-top: .8rem
+    }
+
+    .barcode-bars {
+      display: flex;
+      gap: 2px;
+      height: 28px;
+      align-items: flex-end
+    }
+
+    .barcode-bars div {
+      background: rgba(255, 255, 255, .3);
+      width: 2px
+    }
+
+    .barcode-num {
+      font-size: .55rem;
+      color: rgba(255, 255, 255, .25);
+      letter-spacing: .05em;
+      margin-top: 2px
+    }
+
+    .section {
+      padding: 5rem 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--sage-light);
+      line-height: 1
+    }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted)
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      margin-top: .2rem
+    }
+
+    #page2 {
+      background: var(--white)
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border)
+    }
+
+    .toc-item {
+      background: var(--white);
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--ink);
+      transition: background .2s
+    }
+
+    .toc-item:hover {
+      background: var(--cream)
+    }
+
+    .toc-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--sage-light);
+      min-width: 2rem
+    }
+
+    .toc-info-title {
+      font-weight: 500;
+      font-size: .9rem;
+      margin-bottom: .15rem
+    }
+
+    .toc-info-sub {
+      font-size: .78rem;
+      color: var(--muted)
+    }
+
+    .toc-arrow {
+      margin-left: auto;
+      color: var(--sage);
+      font-size: 1rem;
+      opacity: 0;
+      transition: opacity .2s
+    }
+
+    .toc-item:hover .toc-arrow {
+      opacity: 1
+    }
+
+    .toc-doc-link {
+      margin-top: 2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      background: var(--sage);
+      color: #fff;
+      text-decoration: none;
+      padding: .8rem 1.5rem;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      border-radius: 2px;
+      transition: background .2s
+    }
+
+    .toc-doc-link:hover {
+      background: #3a5332
+    }
+
+    .toc-doc-caption {
+      font-size: .76rem;
+      color: var(--muted);
+      margin-top: .7rem
+    }
+
+    #page3 {
+      background: var(--cream)
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: start
+    }
+
+    .profile-photo-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--sage-light), var(--terracotta-light));
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1rem
+    }
+
+    .photo-placeholder {
+      text-align: center
+    }
+
+    .photo-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: .5rem;
+      opacity: .5
+    }
+
+    .photo-note {
+      font-size: .72rem;
+      color: var(--muted)
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem
+    }
+
+    .tag {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px
+    }
+
+    .intro-lead {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--ink);
+      margin-bottom: 2rem
+    }
+
+    .intro-lead em {
+      font-style: italic;
+      color: var(--terracotta)
+    }
+
+    .intro-text {
+      font-size: .88rem;
+      color: #4A4840;
+      line-height: 1.9;
+      margin-bottom: 1rem
+    }
+
+    .gc-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .8rem;
+      margin-top: 2rem
+    }
+
+    .pillar {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+      border-left: 3px solid var(--sage)
+    }
+
+    .pillar-title {
+      font-size: .75rem;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: .3rem
+    }
+
+    .pillar-text {
+      font-size: .8rem;
+      color: var(--muted)
+    }
+
+    .activities-bg {
+      background: var(--white)
+    }
+
+    .activities-bg2 {
+      background: var(--cream)
+    }
+
+    .activity-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 2rem;
+      margin-bottom: 1.5rem
+    }
+
+    .activity-card.alt {
+      background: var(--cream)
+    }
+
+    .activity-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem
+    }
+
+    .act-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--sage-light);
+      line-height: 1
+    }
+
+    .act-badge {
+      font-size: .66rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      background: var(--sage);
+      color: #fff;
+      border-radius: 2px
+    }
+
+    .act-date {
+      font-size: .76rem;
+      color: var(--muted)
+    }
+
+    .act-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: .8rem
+    }
+
+    .act-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem
+    }
+
+    .act-block {
+      padding: 1rem;
+      background: var(--cream);
+      border-radius: 2px
+    }
+
+    .act-block.white {
+      background: var(--white);
+      border: 1px solid var(--border)
+    }
+
+    .act-block-label {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: .4rem
+    }
+
+    .act-block-text {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.8
+    }
+
+    .evidence-box {
+      margin-top: 1rem;
+      border: 2px dashed var(--border);
+      border-radius: 2px;
+      padding: 1.5rem;
+      text-align: center;
+      background: var(--cream)
+    }
+
+    .evidence-icon {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: .4rem;
+      color: var(--muted)
+    }
+
+    .evidence-label {
+      font-size: .75rem;
+      color: var(--muted);
+      font-weight: 500
+    }
+
+    .evidence-hint {
+      font-size: .7rem;
+      color: var(--border);
+      margin-top: .2rem
+    }
+
+    .category-banner {
+      background: var(--ink);
+      padding: 2rem 2.5rem;
+      text-align: center
+    }
+
+    .cat-eyebrow {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .45);
+      margin-bottom: .4rem
+    }
+
+    .cat-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: #fff
+    }
+
+    .cat-title em {
+      font-style: italic;
+      color: var(--gold)
+    }
+
+    #conclusion {
+      background: var(--sage)
+    }
+
+    .conclusion-layout {
+      max-width: 760px;
+      margin: 0 auto
+    }
+
+    .conclusion-eyebrow {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .55);
+      margin-bottom: .8rem
+    }
+
+    .conclusion-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 2rem
+    }
+
+    .conclusion-heading em {
+      font-style: italic;
+      color: var(--gold)
+    }
+
+    .conclusion-divider {
+      width: 50px;
+      height: 1px;
+      background: rgba(255, 255, 255, .3);
+      margin-bottom: 2rem
+    }
+
+    .conclusion-text {
+      font-size: .9rem;
+      color: rgba(255, 255, 255, .8);
+      line-height: 2;
+      margin-bottom: 1.2rem
+    }
+
+    .conclusion-text.placeholder {
+      color: rgba(255, 255, 255, .45);
+      font-style: italic
+    }
+
+    .reflection-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2.5rem
+    }
+
+    .reflection-card {
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .15);
+      padding: 1.5rem;
+      border-radius: 2px
+    }
+
+    .ref-title {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .6rem
+    }
+
+    .ref-text {
+      font-size: .82rem;
+      color: rgba(255, 255, 255, .7);
+      line-height: 1.8
+    }
+
+    footer {
+      background: var(--ink);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, .6)
+    }
+
+    .footer-note {
+      font-size: .72rem;
+      color: rgba(255, 255, 255, .3)
+    }
+
+    .page-break-hint {
+      text-align: center;
+      padding: .5rem;
+      font-size: .68rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--border);
+      background: var(--cream)
+    }
+
+    @media(max-width:700px) {
+      .cover-main-title {
+        font-size: 3.5rem
+      }
+
+      .cover-bottom {
+        grid-template-columns: 1fr
+      }
+
+      .toc-grid,
+      .intro-layout,
+      .act-grid,
+      .reflection-grid,
+      .gc-pillars {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="nav-logo">Global Citizen Portfolio</div>
-  <ul class="nav-links">
-    <li><a href="#page1">Home</a></li>
-    <li><a href="#page2">Contents</a></li>
-    <li><a href="#page3">Introduction</a></li>
-    <li><a href="#activities">Activities</a></li>
-    <li><a href="#conclusion">Conclusion</a></li>
-  </ul>
-</nav>
+  <nav>
+    <div class="nav-logo">The Human Mosaic</div>
+    <ul class="nav-links">
+      <li><a href="#page1">Home</a></li>
+      <li><a href="#page2">Contents</a></li>
+      <li><a href="#page3">Introduction</a></li>
+      <li><a href="#activities">Activities</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+    </ul>
+  </nav>
 
-<section id="page1">
-  <div class="hero-left">
-    <div class="hero-eyebrow">CW Final Requirement</div>
-    <h1 class="hero-title">Angelenean<br/>Journey<br/><em>Towards</em><br/>Global<br/>Citizenship</h1>
-    <p class="hero-subtitle">A curated portfolio of activities, reflections, and growth toward becoming a responsible global citizen.</p>
-  </div>
-  <div class="hero-right">
-    <div class="title-card">
-      <p class="tc-name">Shanta Tuazon</p>
-      <p class="tc-section">BSIT 2B · A.Y. 2025–2026</p>
-      <div class="tc-divider"></div>
-      <div class="tc-course">
-        <span>Course / Program</span>BSIT 2B<br/><br/>
-        <span>Instructor</span>Mrs. Andrea Gatchalian<br/><br/>
-        <span>Institution</span>Angeles University Foundation
+  <section id="page1">
+    <div class="cover-bg"></div>
+    <div class="cover-globe-ring"></div>
+    <div class="cover-texture"></div>
+    <div class="cover-inner">
+      <div class="cover-top">
+        <div class="cover-mag-label">CW Final Requirement · Portfolio</div>
+        <div class="cover-issue-badge">
+          <div class="badge-line1">A.Y.</div>
+          <div class="badge-line2">2025–26</div>
+          <div class="badge-line1">AUF</div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<div class="page-break-hint">— Page 2 —</div>
-
-<section id="page2">
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">02</div>
-      <div>
-        <div class="section-label">Navigate</div>
-        <div class="section-title">Table of Contents</div>
+      <div class="cover-mid">
+        <div class="cover-pretitle">Angelenean Journey Towards Responsible Global Citizenship</div>
+        <h1 class="cover-main-title">
+          <span class="break-word">The</span>
+          <span class="break-word">Human</span>
+          <span class="break-word italic-word">Mosaic</span>
+        </h1>
+        <div class="cover-subtitle-row">
+          <span class="cover-subtitle">Global Citizenship</span>
+          <div class="cover-subtitle-rule"></div>
+        </div>
       </div>
-    </div>
-    <div class="toc-grid">
-      <a href="#page1" class="toc-item"><div class="toc-num">01</div><div class="toc-info"><div class="toc-info-title">Title Page</div><div class="toc-info-sub">Name, section & course details</div></div><span class="toc-arrow">↗</span></a>
-      <a href="#page3" class="toc-item"><div class="toc-num">03</div><div class="toc-info"><div class="toc-info-title">Introduction</div><div class="toc-info-sub">Brief profile as a global citizen</div></div><span class="toc-arrow">↗</span></a>
-      <a href="#awareness" class="toc-item"><div class="toc-num">04</div><div class="toc-info"><div class="toc-info-title">Global Awareness & Cultural Exploration</div><div class="toc-info-sub">Activities with evidence</div></div><span class="toc-arrow">↗</span></a>
-      <a href="#social" class="toc-item"><div class="toc-num">—</div><div class="toc-info"><div class="toc-info-title">Social Responsibility Initiatives</div><div class="toc-info-sub">Community-centered activities</div></div><span class="toc-arrow">↗</span></a>
-      <a href="#ethical" class="toc-item"><div class="toc-num">—</div><div class="toc-info"><div class="toc-info-title">Ethical Consumption & Environmental Stewardship</div><div class="toc-info-sub">Advocacy & environmental action</div></div><span class="toc-arrow">↗</span></a>
-      <a href="#conclusion" class="toc-item"><div class="toc-num">★</div><div class="toc-info"><div class="toc-info-title">Conclusion</div><div class="toc-info-sub">Reflection & future plans</div></div><span class="toc-arrow">↗</span></a>
-    </div>
-    <a href="https://docs.google.com/document/d/1rihDEax2wpOo0G-_o8eIYTeCw1YguJ1Fpwxsyt4jCsI/edit?usp=sharing" class="toc-doc-link">📄 Angelenean Journey Documentation (Google Doc) ↗</a>
-    <p class="toc-doc-caption">Replace "#" above with your actual Google Doc link to the Angelenean Journey documentation.</p>
-  </div>
-</section>
-
-<div class="page-break-hint">— Page 3 —</div>
-
-<section id="page3">
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">03</div>
-      <div><div class="section-label">Who I Am</div><div class="section-title">Introduction</div></div>
-    </div>
-    <div class="intro-layout">
-      <div class="intro-sidebar">
-        <div class="profile-photo-box">
-          <div class="photo-placeholder">
-            <span class="photo-icon">🖼️</span>
-            <div class="photo-note">Insert your photo here</div>
+      <div class="cover-bottom">
+        <div>
+          <div class="cover-tags">
+            <span class="cover-tag-label">Contents</span>
+            <span class="cover-tag">Global Awareness</span>
+            <span class="cover-tag">Social Responsibility</span>
+            <span class="cover-tag">Ethical Consumption</span>
+            <span class="cover-tag">Environmental Stewardship</span>
+          </div>
+          <div class="cover-barcode">
+            <div class="barcode-bars">
+              <div style="height:28px"></div>
+              <div style="height:20px"></div>
+              <div style="height:28px"></div>
+              <div style="height:16px"></div>
+              <div style="height:28px"></div>
+              <div style="height:24px"></div>
+              <div style="height:28px"></div>
+              <div style="height:12px"></div>
+              <div style="height:28px"></div>
+              <div style="height:20px"></div>
+              <div style="height:16px"></div>
+              <div style="height:28px"></div>
+              <div style="height:28px"></div>
+              <div style="height:18px"></div>
+              <div style="height:28px"></div>
+            </div>
+            <div class="barcode-num">AUF · BSIT · 2025</div>
           </div>
         </div>
-        <div class="profile-tags">
-          <span class="tag">Global Citizen</span><span class="tag">Student</span>
-          <span class="tag">Advocate</span><span class="tag">Angeles City</span><span class="tag">HAU</span>
-        </div>
-      </div>
-      <div class="intro-content">
-        <p class="intro-lead">I am a student navigating the complex terrain of global citizenship — learning, <em>growing</em>, and taking responsibility for the world around me.</p>
-        <p class="intro-text">[Write your short introduction here — a preview of what the reader should expect from this portfolio. Briefly describe who you are and what kind of student-citizen you aspire to be.]</p>
-        <p class="intro-text">[Continue with a brief profile describing yourself as a global citizen: your values, your awareness of global issues, and how this course has begun to shape your perspective.]</p>
-        <div class="gc-pillars">
-          <div class="pillar"><div class="pillar-title">Awareness</div><div class="pillar-text">Understanding global issues and diverse perspectives</div></div>
-          <div class="pillar"><div class="pillar-title">Action</div><div class="pillar-text">Taking responsibility through meaningful participation</div></div>
-          <div class="pillar"><div class="pillar-title">Empathy</div><div class="pillar-text">Connecting across cultures with openness</div></div>
-          <div class="pillar"><div class="pillar-title">Stewardship</div><div class="pillar-text">Caring for people, communities, and the environment</div></div>
+        <div class="cover-info-card">
+          <div class="cover-info-name">Shanta Tuazon</div>
+          <div class="cover-info-meta">
+            <span>BSIT 2B</span> · Angeles University Foundation<br />
+            Mrs. Andrea Gatchalian
+          </div>
         </div>
       </div>
     </div>
+  </section>
+
+  <div class="page-break-hint">— Page 2 —</div>
+
+  <section id="page2">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">02</div>
+        <div>
+          <div class="section-label">Navigate</div>
+          <div class="section-title">Table of Contents</div>
+        </div>
+      </div>
+      <div class="toc-grid">
+        <a href="#page1" class="toc-item">
+          <div class="toc-num">01</div>
+          <div class="toc-info">
+            <div class="toc-info-title">Title Page</div>
+            <div class="toc-info-sub">Name, section & course details</div>
+          </div><span class="toc-arrow">↗</span>
+        </a>
+        <a href="#page3" class="toc-item">
+          <div class="toc-num">03</div>
+          <div class="toc-info">
+            <div class="toc-info-title">Introduction</div>
+            <div class="toc-info-sub">Brief profile as a global citizen</div>
+          </div><span class="toc-arrow">↗</span>
+        </a>
+        <a href="#awareness" class="toc-item">
+          <div class="toc-num">04</div>
+          <div class="toc-info">
+            <div class="toc-info-title">Global Awareness & Cultural Exploration</div>
+            <div class="toc-info-sub">Activities with evidence</div>
+          </div><span class="toc-arrow">↗</span>
+        </a>
+        <a href="#social" class="toc-item">
+          <div class="toc-num">—</div>
+          <div class="toc-info">
+            <div class="toc-info-title">Social Responsibility Initiatives</div>
+            <div class="toc-info-sub">Community-centered activities</div>
+          </div><span class="toc-arrow">↗</span>
+        </a>
+        <a href="#ethical" class="toc-item">
+          <div class="toc-num">—</div>
+          <div class="toc-info">
+            <div class="toc-info-title">Ethical Consumption & Environmental Stewardship</div>
+            <div class="toc-info-sub">Advocacy & environmental action</div>
+          </div><span class="toc-arrow">↗</span>
+        </a>
+        <a href="#conclusion" class="toc-item">
+          <div class="toc-num">★</div>
+          <div class="toc-info">
+            <div class="toc-info-title">Conclusion</div>
+            <div class="toc-info-sub">Reflection & future plans</div>
+          </div><span class="toc-arrow">↗</span>
+        </a>
+      </div>
+      <a href="https://docs.google.com/document/d/1rihDEax2wpOo0G-_o8eIYTeCw1YguJ1Fpwxsyt4jCsI/edit?usp=sharing" class="toc-doc-link">📄 Angelenean Journey Documentation (Google Doc) ↗</a>
+      <p class="toc-doc-caption">Click on the link above to view the actual Google Doc link to my Angelenean Journey
+        documentation.</p>
+    </div>
+  </section>
+
+  <div class="page-break-hint">— Page 3 —</div>
+
+  <section id="page3">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-num">03</div>
+        <div>
+          <div class="section-label">Who I Am</div>
+          <div class="section-title">Introduction</div>
+        </div>
+      </div>
+      <div class="intro-layout">
+        <div class="intro-sidebar">
+          <div class="profile-photo-box">
+            <div class="photo-placeholder">
+              <img src="globalcity.png" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+          </div>
+          <div class="profile-tags">
+            <span class="tag">Global Citizen</span><span class="tag">Student</span>
+            <span class="tag">Advocate</span><span class="tag">Angeles City</span><span class="tag">HAU</span>
+          </div>
+        </div>
+        <div class="intro-content">
+          <p class="intro-lead">I am a student navigating the complex terrain of global citizenship — learning,
+            <em>growing</em>, and taking responsibility for the world around me.</p>
+          <p class="intro-text">"The Human Mosaic" is the title of this portfolio. It represents the diverse experiences and perspectives that have shaped my understanding of global citizenship. Piece by piece, culture by culture, if we are to piece them all together we can create a more structured understanding of our interconnected world just like building puzzles.</p>
+          <p class="intro-text">[Continue with a brief profile describing yourself as a global citizen: your values,
+            your awareness of global issues, and how this course has begun to shape your perspective.]</p>
+          <div class="gc-pillars">
+            <div class="pillar">
+              <div class="pillar-title">Awareness</div>
+              <div class="pillar-text">Understanding global issues and diverse perspectives</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Action</div>
+              <div class="pillar-text">Taking responsibility through meaningful participation</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Empathy</div>
+              <div class="pillar-text">Connecting across cultures with openness</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-title">Stewardship</div>
+              <div class="pillar-text">Caring for people, communities, and the environment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-break-hint">— Pages 4+ —</div>
+
+  <div class="category-banner" id="awareness">
+    <div class="cat-eyebrow">Section A</div>
+    <div class="cat-title">Activities on Global Awareness &<em> Cultural Exploration</em></div>
   </div>
-</section>
 
-<div class="page-break-hint">— Pages 4+ —</div>
-
-<div class="category-banner" id="awareness">
-  <div class="cat-eyebrow">Section A</div>
-  <div class="cat-title">Activities on Global Awareness &<em> Cultural Exploration</em></div>
-</div>
-
-<section class="activities-bg" id="activities">
-  <div class="section">
-    <div class="activity-card">
-      <div class="activity-meta">
-        <div class="act-num">01</div>
-        <div><span class="act-badge">Global Awareness</span><div class="act-date">📅 [Date of Activity]</div></div>
-      </div>
-      <h3 class="act-title">[Name / Title of Activity 1]</h3>
-      <p class="act-block-text">[Brief description of the activity — what it was, where it happened, what was its purpose.]</p>
-      <div class="act-grid">
-        <div class="act-block">
-          <div class="act-block-label">Evidence & Proof</div>
-          <div class="evidence-box"><span class="evidence-icon">📸</span><div class="evidence-label">Insert screenshot / photo here</div><div class="evidence-hint">If video/PPT, paste a screenshot</div></div>
+  <section class="activities-bg" id="activities">
+    <div class="section">
+      <div class="activity-card">
+        <div class="activity-meta">
+          <div class="act-num">01</div>
+          <div><span class="act-badge">Global Awareness</span>
+            <div class="act-date">📅 January 14, 2026</div>
+          </div>
         </div>
-        <div class="act-block white">
-          <div class="act-block-label">Result / Impact on Self</div>
-          <div class="act-block-text">[Write how this activity impacted you as stated in the documentation. What did you learn? How did your perspective shift?]</div>
+        <h3 class="act-title">Globalization Story</h3>
+        <p class="act-block-text">Pampanga is one of the cities that is home to foreigners from all parts of the world. Through technology, our culture, food, tradition, and practices are now broadcasted globally. With that being said, our products and ways of life is easily shared with people around the world. However, we are also known to be the biggest audience in Kdrama, and also Hollywood films or franchises such as the MCU.</p>
+        <div class="act-grid">
+          <div class="act-block">
+            <div class="act-block-label">Evidence & Proof</div>
+            <div class="evidence-box"><span class="evidence-icon"></span>
+              
+              <img src="globalization story.png" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+          </div>
+          <div class="act-block white">
+            <div class="act-block-label">Result / Impact on Self</div>
+            <div class="act-block-text">This activity has helped me understand the impact of globalization on local cultures and how we can preserve our identity while embracing diversity. It opened my eyes to the interconnectedness of our world and the importance of cultural exchange. It reminded me that it's alright to welcome and adapt to new cultures from different parts of the world for as long as we still support, love, and respect our own.</div>
+          </div>
+        </div>
+      </div>
+      <div class="activity-card alt">
+        <div class="activity-meta">
+          <div class="act-num">02</div>
+          <div><span class="act-badge">Cultural Exploration</span>
+            <div class="act-date">📅 February 6, 2026</div>
+          </div>
+        </div>
+        <h3 class="act-title">Economic Globalization</h3>
+        <p class="act-block-text">This topic is about the interconnectedness of national communities and the flow of goods, services, and capital across borders. It encourages for communication, business for countries and participate in global market, creating a greater economic integration and interdependence worldwide.</p>
+        <div class="act-grid">
+          <div class="act-block white">
+            <div class="act-block-label">Evidence & Proof</div>
+            <div class="evidence-box"><span class="evidence-icon"></span>
+              <img src="economicG.png" style="width:100%;height:100%;object-fit:cover;display:block;">
+            </div>
+          </div>
+          <div class="act-block">
+            <div class="act-block-label">Result / Impact on Self</div>
+            <div class="act-block-text">[Result and personal impact as documented.]</div>
+          </div>
         </div>
       </div>
     </div>
-    <div class="activity-card alt">
-      <div class="activity-meta">
-        <div class="act-num">02</div>
-        <div><span class="act-badge">Cultural Exploration</span><div class="act-date">📅 [Date of Activity]</div></div>
-      </div>
-      <h3 class="act-title">[Name / Title of Activity 2]</h3>
-      <p class="act-block-text">[Brief description of the activity.]</p>
-      <div class="act-grid">
-        <div class="act-block white">
-          <div class="act-block-label">Evidence & Proof</div>
-          <div class="evidence-box"><span class="evidence-icon">🔗</span><div class="evidence-label">Insert screenshot or hyperlink here</div></div>
-        </div>
-        <div class="act-block">
-          <div class="act-block-label">Result / Impact on Self</div>
-          <div class="act-block-text">[Result and personal impact as documented.]</div>
-        </div>
-      </div>
-    </div>
+  </section>
+
+  <div class="category-banner" id="social">
+    <div class="cat-eyebrow">Section B</div>
+    <div class="cat-title">Social <em>Responsibility</em> Initiatives</div>
   </div>
-</section>
 
-<div class="category-banner" id="social">
-  <div class="cat-eyebrow">Section B</div>
-  <div class="cat-title">Social <em>Responsibility</em> Initiatives</div>
-</div>
-
-<section class="activities-bg2">
-  <div class="section">
-    <div class="activity-card">
-      <div class="activity-meta">
-        <div class="act-num">03</div>
-        <div><span class="act-badge" style="background:var(--terracotta)">Social Responsibility</span><div class="act-date">📅 [Date of Activity]</div></div>
-      </div>
-      <h3 class="act-title">[Name / Title of Activity 3]</h3>
-      <p class="act-block-text">[Brief description of the social responsibility initiative.]</p>
-      <div class="act-grid">
-        <div class="act-block">
-          <div class="act-block-label">Evidence & Proof</div>
-          <div class="evidence-box"><span class="evidence-icon">📸</span><div class="evidence-label">Insert screenshot / photo here</div></div>
+  <section class="activities-bg2">
+    <div class="section">
+      <div class="activity-card">
+        <div class="activity-meta">
+          <div class="act-num">03</div>
+          <div><span class="act-badge" style="background:var(--terracotta)">Social Responsibility</span>
+            <div class="act-date">📅 [Date of Activity]</div>
+          </div>
         </div>
-        <div class="act-block white">
-          <div class="act-block-label">Result / Impact on Self</div>
-          <div class="act-block-text">[Result and personal impact.]</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="category-banner" id="ethical">
-  <div class="cat-eyebrow">Section C</div>
-  <div class="cat-title">Ethical Consumption &<em> Environmental Stewardship</em></div>
-</div>
-
-<section class="activities-bg">
-  <div class="section">
-    <div class="activity-card">
-      <div class="activity-meta">
-        <div class="act-num">04</div>
-        <div><span class="act-badge" style="background:#4A6741">Environmental Stewardship</span><div class="act-date">📅 [Date of Activity]</div></div>
-      </div>
-      <h3 class="act-title">[Name / Title of Activity 4]</h3>
-      <p class="act-block-text">[Brief description of the ethical consumption or environmental activity.]</p>
-      <div class="act-grid">
-        <div class="act-block white">
-          <div class="act-block-label">Evidence & Proof</div>
-          <div class="evidence-box"><span class="evidence-icon">📸</span><div class="evidence-label">Insert screenshot / photo here</div></div>
-        </div>
-        <div class="act-block">
-          <div class="act-block-label">Result / Impact on Self</div>
-          <div class="act-block-text">[Result and personal impact as documented.]</div>
+        <h3 class="act-title">[Name / Title of Activity 3]</h3>
+        <p class="act-block-text">[Brief description of the social responsibility initiative.]</p>
+        <div class="act-grid">
+          <div class="act-block">
+            <div class="act-block-label">Evidence & Proof</div>
+            <div class="evidence-box"><span class="evidence-icon">📸</span>
+              <div class="evidence-label">Insert screenshot / photo here</div>
+            </div>
+          </div>
+          <div class="act-block white">
+            <div class="act-block-label">Result / Impact on Self</div>
+            <div class="act-block-text">[Result and personal impact.]</div>
+          </div>
         </div>
       </div>
     </div>
-    <p style="font-size:.78rem;color:var(--muted);text-align:center;padding:1rem;border:1px dashed var(--border);border-radius:2px">
-      ✦ Duplicate any activity card above to add more activities — keep the same order as in your documentation.
-    </p>
+  </section>
+
+  <div class="category-banner" id="ethical">
+    <div class="cat-eyebrow">Section C</div>
+    <div class="cat-title">Ethical Consumption &<em> Environmental Stewardship</em></div>
   </div>
-</section>
 
-<div class="page-break-hint">— Last Page —</div>
+  <section class="activities-bg">
+    <div class="section">
+      <div class="activity-card">
+        <div class="activity-meta">
+          <div class="act-num">04</div>
+          <div><span class="act-badge" style="background:#4A6741">Environmental Stewardship</span>
+            <div class="act-date">📅 [Date of Activity]</div>
+          </div>
+        </div>
+        <h3 class="act-title">[Name / Title of Activity 4]</h3>
+        <p class="act-block-text">[Brief description of the ethical consumption or environmental activity.]</p>
+        <div class="act-grid">
+          <div class="act-block white">
+            <div class="act-block-label">Evidence & Proof</div>
+            <div class="evidence-box"><span class="evidence-icon">📸</span>
+              <div class="evidence-label">Insert screenshot / photo here</div>
+            </div>
+          </div>
+          <div class="act-block">
+            <div class="act-block-label">Result / Impact on Self</div>
+            <div class="act-block-text">[Result and personal impact as documented.]</div>
+          </div>
+        </div>
+      </div>
+      <p
+        style="font-size:.78rem;color:var(--muted);text-align:center;padding:1rem;border:1px dashed var(--border);border-radius:2px">
+        ✦ Duplicate any activity card above to add more activities — keep the same order as in your documentation.
+      </p>
+    </div>
+  </section>
 
-<section id="conclusion">
-  <div class="section" style="padding-top:5rem;padding-bottom:5rem">
-    <div class="conclusion-layout">
-      <div class="conclusion-eyebrow">Final Reflection</div>
-      <h2 class="conclusion-heading">Looking Back,<br/>Moving <em>Forward</em></h2>
-      <div class="conclusion-divider"></div>
-      <p class="conclusion-text placeholder">[Overall Assessment — Write your honest overall assessment of all activities. What worked? What challenged you? How have they collectively shaped your understanding of global citizenship? (1–2 pages of essay-length reflection)]</p>
-      <p class="conclusion-text placeholder">[Reflection on Global Citizenship — Reflect on what it truly means to be a global citizen in the context of being an Angelenean. How do local identity and global awareness intersect for you?]</p>
-      <p class="conclusion-text placeholder">[Future Plans — Describe your concrete future plans related to your chosen advocacy. What specific actions will you take beyond this course?]</p>
-      <div class="reflection-grid">
-        <div class="reflection-card"><div class="ref-title">Key Takeaway</div><div class="ref-text">[The single most important thing this journey taught me...]</div></div>
-        <div class="reflection-card"><div class="ref-title">Chosen Advocacy</div><div class="ref-text">[The advocacy I commit to carrying forward beyond this course...]</div></div>
-        <div class="reflection-card"><div class="ref-title">Global Citizenship Means...</div><div class="ref-text">[In my own words, global citizenship is...]</div></div>
-        <div class="reflection-card"><div class="ref-title">Next Action Step</div><div class="ref-text">[The very first thing I will do after submitting this portfolio...]</div></div>
+  <div class="page-break-hint">— Last Page —</div>
+
+  <section id="conclusion">
+    <div class="section" style="padding-top:5rem;padding-bottom:5rem">
+      <div class="conclusion-layout">
+        <div class="conclusion-eyebrow">Final Reflection</div>
+        <h2 class="conclusion-heading">Looking Back,<br />Moving <em>Forward</em></h2>
+        <div class="conclusion-divider"></div>
+        <p class="conclusion-text placeholder">[Overall Assessment — Write your honest overall assessment of all
+          activities. What worked? What challenged you? How have they collectively shaped your understanding of global
+          citizenship? (1–2 pages of essay-length reflection)]</p>
+        <p class="conclusion-text placeholder">[Reflection on Global Citizenship — Reflect on what it truly means to be
+          a global citizen in the context of being an Angelenean. How do local identity and global awareness intersect
+          for you?]</p>
+        <p class="conclusion-text placeholder">[Future Plans — Describe your concrete future plans related to your
+          chosen advocacy. What specific actions will you take beyond this course?]</p>
+        <div class="reflection-grid">
+          <div class="reflection-card">
+            <div class="ref-title">Key Takeaway</div>
+            <div class="ref-text">[The single most important thing this journey taught me...]</div>
+          </div>
+          <div class="reflection-card">
+            <div class="ref-title">Chosen Advocacy</div>
+            <div class="ref-text">[The advocacy I commit to carrying forward beyond this course...]</div>
+          </div>
+          <div class="reflection-card">
+            <div class="ref-title">Global Citizenship Means...</div>
+            <div class="ref-text">[In my own words, global citizenship is...]</div>
+          </div>
+          <div class="reflection-card">
+            <div class="ref-title">Next Action Step</div>
+            <div class="ref-text">[The very first thing I will do after submitting this portfolio...]</div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer>
-  <div class="footer-name">Shanta Tuazon · CW Portfolio · A.Y. 2025–2026</div>
-  <div class="footer-note">Angeles University Foundation</div>
-</footer>
+  <footer>
+    <div class="footer-name">Shanta Tuazon · CW Portfolio · A.Y. 2025–2026</div>
+    <div class="footer-note">Angeles University Foundation</div>
+  </footer>
 
 </body>
+
 </html>
